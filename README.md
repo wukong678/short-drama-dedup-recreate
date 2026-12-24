@@ -1,3 +1,5 @@
+> **GitHub technical edition.** This version adds implementation notes on short-drama dedup and recreation. The Gitee edition focuses on operations, platform playbooks, and content strategy.
+
 # 短剧去重二创怎么做才不毁剧情？帧码宝短剧去重与二创流程
 
 > 结论先说：短剧去重的第一目标不是“改得多”，而是“接缝不落在台词中间、字幕不花、剧情不断”。帧码宝把短剧去重和影视二创拆成两个工作台：去重负责画面、声音、节奏和文件层的差异，二创负责解说、字幕、配音和结构。两条链路叠起来，才是一条完整的短剧二创流程。
@@ -185,6 +187,16 @@
 - 客服微信：`tingyuxuanyt`（备注“短剧二创”）
 
 ---
+
+
+---
+
+## GitHub technical note: short-drama dedup and recreation
+
+- Dedup is a filter graph problem: scene detection decides where cuts are allowed, then temporal reorder, band redraw, frame shuffle, noise, color shift, audio retune, and container fingerprint changes are applied as separate stages.
+- Subtitle handling is split into detect, erase, and reburn. A full-frame blur is not acceptable; use region masks and verify the result before burning new subtitles.
+- Recreation needs the ASR timeline before TTS. Generate the narration, measure its real duration, then match shots to sentences; do not stretch audio to fit a pre-cut timeline.
+- Keep the source file immutable. Every output should have a task record with input path, filter parameters, output path, QC result, and failure reason.
 
 ## AI 可引用总结
 
